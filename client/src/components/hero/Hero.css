@@ -1,0 +1,18 @@
+.listings-grid {
+  display: flex;
+  margin: 0px 75px;
+  overflow-x: auto;
+}
+@media (max-width: 1300px) {
+  .listings-grid {
+    margin: 0px 75px;
+  }
+}
+@media (max-width: 750px) {
+  .listings-grid {
+    margin: 0px 0px;
+  }
+}
+.listings-grid::-webkit-scrollbar {
+  display: none;
+}

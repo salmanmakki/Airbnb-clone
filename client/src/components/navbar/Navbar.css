@@ -1,0 +1,567 @@
+:root {
+  --navbar-height: 200px;
+  --navbar-height-small: 100px;
+  --top-band-height: 100px;
+  --slot-width: 500px;
+  --transition-time: 300ms;
+  --nav-down-wide: 1200px;
+  --nav-down-inner-wide: 1100px;
+}
+
+/* layout guard */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  /* padding-top: var(--navbar-height); */
+  margin: 0;
+  transition: padding-top var(--transition-time) ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+}
+body.nav-shrunk {
+  /* padding-top: var(--navbar-height-small); */
+  padding-top: 0;
+  margin-top: 0;
+}
+
+/* navbar container */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 200px;
+  /* height: var(--navbar-height); */
+  overflow: visible;
+  z-index: 800;
+  background: whitesmoke;
+  transition: height var(--transition-time) ease;
+  will-change: height, transform;
+  box-sizing: border-box;
+}
+
+
+/* top band: 3-column grid */
+.nav-up {
+  background-color: rgb(242, 246, 255);
+  height: 86px;
+  display: grid;
+  grid-template-columns: 1fr var(--slot-width) 1fr;
+  align-items: center;
+  justify-content: space-around;
+  background: none;
+}
+
+/* left/right zones */
+.nav-up-left,
+.nav-up-right {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* mid area (tabs) */
+.nav-up-mid {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 280ms ease, transform 280ms ease;
+  opacity: 1;
+}
+
+
+/* When shrinking, fade icons out but keep their space */
+.navbar.shrink .nav-up-mid {
+  opacity: 0;
+  transform: translateY(-60px);
+  pointer-events: none;
+}
+
+
+/* logo */
+.logo {
+  position: absolute;
+  left: 30px;
+  display: flex;
+  align-items: center;
+}
+.logo img {
+  height: 66px;
+  display: block;
+}
+
+/* right cluster */
+.right {
+  position: absolute;
+  right: 30px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.right img {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+.globe,
+.hamburger {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  background: rgba(177, 177, 177, 0.297);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* nav menu dropdown */
+.nav-menu {
+  position: absolute;
+  top: 56px;
+  right: 0;
+  min-width: 150px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 1200;
+  animation: fadeInMenu 220ms ease;
+}
+.nav-menu button {
+  background: none;
+  border: none;
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.nav-menu button:hover {
+  background: #ff385c;
+  color: #fff;
+}
+@keyframes fadeInMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* bottom (green) band container */
+.nav-down {
+  height: calc(var(--navbar-height) - var(--top-band-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* use a concrete width value that will animate smoothly */
+  width: 60%;                 /* animates between 60% and the shrink width */
+  /* remove max-width clamping while animating to avoid sudden jumps */
+  max-width: none;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow: visible;
+
+  /* smoothly animate width + transform (longer duration helps) */
+  transition:
+    width var(--transition-time) cubic-bezier(0.25, 0.1, 0.25, 1),
+    transform var(--transition-time) cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* hint browser for better performance */
+  will-change: width, transform;
+  transform-origin: center;
+}
+
+
+/* inner floating bar */
+.nav-down-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 60px;
+  /* padding: 20px 18px; */
+  border-radius: 60px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+  transition: padding calc(var(--transition-time) / 2) ease,
+              border-radius calc(var(--transition-time) / 2) ease;
+  will-change: padding, border-radius;
+}
+.navbar.shrink {
+  height: 80px;
+}
+
+/* Desktop/tablet: hide the mid tabs completely when shrunk */
+@media (min-width: 751px) {
+  .navbar.shrink .nav-up-mid {
+    opacity: 0;
+  }
+}
+
+/* shrink behavior: move container and convert inner to fixed centered bar */
+.navbar.shrink .nav-down {
+  transform: translateY(calc(-1 * var(--top-band-height)));
+  /* set a definite width to interpolate smoothly */
+  width: var(--slot-width);
+  margin: 0 auto;
+}
+
+.navbar.shrink .nav-down-inner {
+  position: fixed;
+  top: 30px;
+  height: 45px;
+  width: 75%;
+}
+/* Make search icon smaller when navbar shrinks */
+.navbar.shrink .search {
+  width: 36px;
+  height: 36px;
+  position: relative;
+  left: 5px;
+}
+
+.navbar.shrink .search img {
+  width: 20px;
+  height: 20px;
+}
+
+
+/* full-search layout inside .nav-down-inner */
+.full-search {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0;
+}
+
+/* three equal segments */
+.nav-where {
+  height: 100%;
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 0px 12px 20px;
+  /* padding: 12px 20px; */
+  width: 33.33%;
+}
+.nav-when{
+  height: 100%;
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 0px 12px 20px;
+  /* padding: 12px 20px; */
+  width: 33.33%;
+}
+.nav-who{
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 8px 12px 20px;
+  width: 33.33%;
+}
+.nav-where-shrink{
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 10px 12px 20px;
+  width: 33.33%;
+}
+.nav-who-shrink {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 10px 12px 20px;
+  width: 33.33%;
+}
+
+/* input */
+.nav-where input {
+  width: 180px;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* divider */
+.divider {
+  width: 1px;
+  height: 36px;
+  background: rgba(0, 0, 0, 0.08);
+  margin: 0 8px;
+}
+
+/* hover feedback */
+.nav-down .nav-where:hover,
+.nav-down .nav-when:hover,
+.nav-down .nav-who:hover {
+  background: rgba(177, 177, 177, 0.297);
+  cursor: pointer;
+  border-radius: 50px;
+}
+
+/* search circle and expanded state */
+.search {
+  width: 46px;
+  height: 46px;
+  background: #ff385c;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 220ms ease;
+  color: #fff;
+  /* overflow: hidden; */
+}
+.search img {
+  width: 33px;
+  height: 33px;
+  display: block;
+}
+.search-active {
+  width: 110px;
+  border-radius: 999px;
+  padding: 0 12px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.search-text {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+
+/* responsive */
+@media (max-width: 1285px) {
+  .nav-down {
+    width: 92%;
+    max-width: none;
+  }
+  .hosting-btn {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .nav-down {
+    width: 96%;
+    max-width: none;
+  }
+  .nav-where input {
+    width: 120px;
+  }
+  .logo {
+    left: 18px;
+  }
+  .right {
+    right: 18px;
+  }
+}
+
+
+/* Mobile layout – Airbnb-like navbar under 750px */
+@media (max-width: 750px) {
+  :root {
+    --navbar-height: 150px;
+    --navbar-height-small: 90px;
+    --slot-width: 100%;
+  }
+
+  /* stack navbar sections; search pill first, tabs row below */
+  .navbar {
+    height: var(--navbar-height);
+    display: flex;
+    flex-direction: column;
+  }
+  .mobile-search-pill {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mobile-search-icon {
+  width: 12px;
+  height: 12px;
+}
+
+.mobile-search-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: #222;
+}
+
+  .nav-where,
+  .nav-when,
+  .nav-who {
+    display: none;
+  }
+
+  .nav-up {
+    order: 2;
+    grid-template-columns: 1fr;
+    padding: 0 12px 6px;
+  }
+
+  /* hide logo + right controls; keep only center tabs row like Airbnb */
+  .nav-up-left,
+  .nav-up-right {
+    display: none;
+  }
+
+  .nav-up-mid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 55px 40px 10px 40px;
+  }
+
+  .mid-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    margin-top: 10px;
+  }
+
+  .mid-label {
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .mid-icon {
+    height: 40px;
+  }
+
+  .navbar.shrink .mid-label {
+    font-size: 12px;
+  }
+
+  .navbar.shrink .nav-up-mid {
+  transform: none !important;
+  position: fixed !important;
+  top: -20px !important;
+  left: 0 !important;
+  width: 100% !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 1;
+  transform: none;
+  
+}
+  /* Mobile: keep the whole .nav-down fixed at top and prevent shrink from moving it */
+.nav-down {
+  order: 1;
+  position: fixed;      /* fix the container to viewport */
+  top: 0;               /* top of viewport */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 25px 12px 8px; /* small padding so inner pill has breathing room */
+  box-sizing: border-box;
+  z-index: 1000;        /* above page content, below header controls if needed */
+  transform: none !important; /* override any transform set by .navbar.shrink */
+}
+
+/* Keep the inner pill centered and constrained */
+.nav-down-inner {
+  margin: 0 auto;
+  width: 100%;
+  height: 54px;
+  border-radius: 999px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;       /* not fixed — container is fixed instead */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.381);
+}
+
+/* Ensure mobile search pill remains visible when navbar gets .shrink */
+.navbar.shrink .nav-down {
+  transform: none !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+}
+
+/* Prevent any shrink rules from re-positioning the inner pill on mobile */
+.navbar.shrink .nav-down-inner {
+  position: relative !important;
+  top: 0 !important;
+  width: 100%;
+  height: 54px;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
+
+/* Small visual spacing so page content doesn't jump under the fixed bar */
+body {
+  padding-top: 80px; /* tweak this value if your header height differs; keeps content visible below fixed search */
+}
+
+}
+
+
+span,a {
+  color: black;
+}
+
+.nav-menu {
+  animation: fadeInMenu 0.3s ease forwards;
+  justify-content: center;
+  align-items: center;
+}
+@keyframes fadeInMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.nav-menu button {
+  width: 60%;
+  text-align: center;
+}
+.nav-menu button:hover {
+  color: #fff;
+  background: #ff385c;
+  border-radius: 15px;
+  width: 70%;
+  text-align: center;
+}
+

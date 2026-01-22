@@ -1,0 +1,110 @@
+.listing-card {
+  width: 100%;
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color: #222;
+  box-sizing: border-box;
+}
+.image-wrapper {
+  position: relative;
+  width: 180px;
+  margin: 5px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+@media (max-width: 750px) {
+  .image-wrapper {
+    width: 44vw;
+    margin: 5px;
+  } 
+}
+
+ .listing-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.listing-img img {
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.923);
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.heart {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  padding: 5px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  transition: transform 0.2s ease;
+}
+.heart img {
+  width: 20px;
+  height: 20px;
+  filter: brightness(0) invert(1);
+}
+
+.heart:hover {
+  transform: scale(1.1);
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 2px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.title-link{
+  text-decoration: none;
+  color: inherit;
+}
+.details-parent {
+  display: flex;
+  align-items: center;
+}
+
+.details {
+  color: #717171;
+  font-size: 12px;
+  margin: 4px 0;
+  font-weight: 400;
+}
+
+.rating {
+  font-size: 12px;
+  margin: 2px 0 0;
+  font-weight: 500;
+  color: #222;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
